@@ -1,0 +1,32 @@
+[package]
+name = "canopy"
+version.workspace = true
+edition.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = [] }
+tauri-plugin-dialog = "2.8"
+scan-core.workspace = true
+treemap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rayon.workspace = true
+parking_lot.workspace = true
+trash = "5.2"
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_Debug",
+] }
+
+[features]
+# Activa la interfaz embebida (build de producción). Para desarrollar contra Vite:
+#   cargo run -p canopy --no-default-features
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
